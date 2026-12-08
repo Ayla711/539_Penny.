@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Penny logo: a copper coin with a dark rim, a highlight, and the letter P -->
+  <circle cx="32" cy="32" r="30" fill="#7A3F22"/>
+  <circle cx="32" cy="32" r="24.5" fill="#C27845"/>
+  <path d="M12.2 26A20.6 20.6 0 0 1 24 13" fill="none" stroke="#F0C4A0" stroke-width="2.6" stroke-linecap="round"/>
+  <g fill="#FFF3E0">
+    <rect x="22" y="16" width="8.5" height="32" rx="1.5"/>
+    <path d="M26 16h9a11 11 0 0 1 0 22h-9v-7.5h8a3.5 3.5 0 0 0 0-7h-8z"/>
+  </g>
+</svg>

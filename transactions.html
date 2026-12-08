@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Instrument Sans from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/html5reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/penny.svg" type="image/svg+xml">
+    <title>Transactions | Penny</title>
+</head>
+<body>
+    <header>
+        <div class="skip"><a href="#main">Skip to Main Content</a></div>
+        <p class="site-name">Penny.</p>
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="transactions.html" aria-current="page">Transactions</a></li>
+                <li><a href="add.html">Add Expense</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <h1 class="full-row">Transactions</h1>
+
+        <section class="full-row">
+            <h2>Filter</h2>
+            <div class="controls">
+                <div>
+                    <label for="month-filter">Month</label>
+                    <select id="month-filter">
+                        <option value="all">All months</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter">
+                        <option value="all">All categories</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="full-row">
+            <h2>Your Expenses</h2>
+            <p id="table-status" role="status" tabindex="-1">No expenses yet.</p>
+            <p id="empty-message">You have no expenses saved. <a href="add.html">Add an expense</a> or load the sample data on the <a href="index.html">Dashboard</a>.</p>
+            <div class="table-scroll" id="table-scroll" role="region" aria-label="Expenses table" tabindex="0">
+                <table>
+                    <caption>Expenses, newest first</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Date</th>
+                            <th scope="col">Store</th>
+                            <th scope="col">Category</th>
+                            <th scope="col" class="amount">Amount</th>
+                            <th scope="col">Note</th>
+                            <th scope="col">Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expense-table"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Penny | SI 539 | Your data is saved only in this browser</p>
+        <p>&copy; <span id="year">2026</span> Yuanqian Liu</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/transactions.js"></script>
+</body>
+</html>

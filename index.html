@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Instrument Sans from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="css/html5reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/penny.svg" type="image/svg+xml">
+    <title>Dashboard | Penny</title>
+</head>
+<body>
+    <header>
+        <div class="skip"><a href="#main">Skip to Main Content</a></div>
+        <p class="site-name">Penny.</p>
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="index.html" aria-current="page">Dashboard</a></li>
+                <li><a href="transactions.html">Transactions</a></li>
+                <li><a href="add.html">Add Expense</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <h1 class="full-row">Dashboard</h1>
+        <section class="full-row">
+            <h2>View Options</h2>
+            <div class="controls">
+                <div>
+                    <label for="period">Time period</label>
+                    <select id="period">
+                        <option value="1">This month</option>
+                        <option value="3" selected>Last 3 months</option>
+                        <option value="6">Last 6 months</option>
+                    </select>
+                </div>
+                <fieldset>
+                    <legend>Show amounts in</legend>
+                    <div class="radio-row">
+                        <input type="radio" name="currency" id="currency-usd" value="USD">
+                        <label for="currency-usd">US dollars ($)</label>
+                        <input type="radio" name="currency" id="currency-cny" value="CNY">
+                        <label for="currency-cny">Chinese yuan (¥)</label>
+                    </div>
+                    <p class="hint" id="rate-text" role="status">Loading the exchange rate...</p>
+                </fieldset>
+            </div>
+        </section>
+
+        <section class="cards full-row" aria-label="Summary">
+            <div class="card card-highlight">
+                <h2>Total spent</h2>
+                <p id="total-spent">$0.00</p>
+            </div>
+            <div class="card">
+                <h2>Number of expenses</h2>
+                <p id="expense-count">0</p>
+            </div>
+            <div class="card">
+                <h2>Biggest category</h2>
+                <p id="top-category">None</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Spending by Category</h2>
+            <p id="category-summary">No expenses in this time period yet.</p>
+            <div class="chart-box">
+                <canvas id="category-chart" role="img" aria-label="Doughnut chart of spending by category. The same numbers are in the table below."></canvas>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <caption>Spending by category</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Category</th>
+                            <th scope="col" class="amount">Amount</th>
+                            <th scope="col" class="amount">Share</th>
+                        </tr>
+                    </thead>
+                    <tbody id="category-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Spending by Month</h2>
+            <p id="month-summary">No expenses in this time period yet.</p>
+            <div class="chart-box chart-box-wide">
+                <canvas id="month-chart" role="img" aria-label="Bar chart of total spending for each month. The same numbers are in the summary above."></canvas>
+            </div>
+        </section>
+
+        <section class="full-row">
+            <h2>This Month's Budgets</h2>
+            <p>Set a monthly budget in US dollars. This section always shows the current month.</p>
+            <div id="budget-list"></div>
+        </section>
+
+        <section class="full-row">
+            <h2>Sample Data</h2>
+            <p>Want to try the site without typing anything? Load a set of made-up expenses. None of it is real financial data, and everything stays in this browser.</p>
+            <div class="button-row">
+                <button type="button" id="load-sample">Load sample data</button>
+                <button type="button" id="clear-all" class="danger">Clear all data</button>
+            </div>
+            <p class="message" id="data-message" role="status"></p>
+            <!-- The sample expenses and sample budgets in js/sample-data.js are placeholder data generated with Claude Code, with the prompt asking for about three months (Sep 1 to Dec 7, 2026) of made-up expenses for a student, to test the site without any real financial information. The stores, dates and amounts are invented and are not my real spending.
+            Anthropic. (2026). Claude (Fable 5.2, model ID claude-fable-5-2, used December 7, 2026) [Large language model]. -->
+        </section>
+    </main>
+
+    <footer>
+        <p>Penny | SI 539 | Your data is saved only in this browser</p>
+        <p>Charts are drawn with <a href="https://www.chartjs.org/">Chart.js</a>. Exchange rates come from <a href="https://www.exchangerate-api.com">ExchangeRate-API</a>.</p>
+        <p>&copy; <span id="year">2026</span> Yuanqian Liu</p>
+    </footer>
+
+    <!-- Chart.js library (https://www.chartjs.org/), used only for drawing the two charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/sample-data.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
