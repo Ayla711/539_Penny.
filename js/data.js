@@ -1,7 +1,7 @@
 // data.js
-// Shared data and helper functions. This file is loaded on every page.
+// shared data and helpers, loaded on every page
 
-// the spending categories used across the site
+// spending categories
 const categories = [
     "Housing",
     "Groceries",
@@ -12,8 +12,7 @@ const categories = [
     "Other"
 ];
 
-// keyword rules: if the store name contains the keyword,
-// the site suggests the category next to it
+// store name keyword -> suggested category
 const keywordRules = {
     "rent": "Housing",
     "apartment": "Housing",
@@ -49,10 +48,10 @@ const keywordRules = {
     "theater": "Entertainment"
 };
 
-// backup exchange rate, used when the online rate has never loaded
+// used if the online rate never loaded
 const backupRate = 7.1;
 
-/* ---------- saving and loading with localStorage ---------- */
+// saving and loading with localStorage
 
 // localStorage can only save text, so the list is turned into a JSON string when saving and back into an array when loading
 function getExpenses() {
@@ -79,7 +78,7 @@ function saveBudgets(budgets) {
     localStorage.setItem("budgets", JSON.stringify(budgets));
 }
 
-/* ---------- currency ---------- */
+// currency
 
 function getCurrency() {
     const saved = localStorage.getItem("currency");
@@ -114,10 +113,9 @@ function formatMoney(amount) {
     return "$" + amount.toFixed(2);
 }
 
-/* ---------- categories ---------- */
+// categories
 
-// look for a keyword inside the store name and return the matching category.
-// returns "" when no keyword matches.
+// returns "" if no keyword matches
 function suggestCategory(store) {
     const name = store.toLowerCase();
     for (const keyword in keywordRules) {
@@ -128,7 +126,7 @@ function suggestCategory(store) {
     return "";
 }
 
-/* ---------- dates ---------- */
+// dates
 
 function twoDigits(number) {
     if (number < 10) {
@@ -156,7 +154,7 @@ function monthLabel(monthKey) {
     return names[Number(parts[1]) - 1] + " " + parts[0];
 }
 
-/* ---------- footer ---------- */
+// footer
 
 // show the current year in the footer
 const yearSpan = document.getElementById("year");

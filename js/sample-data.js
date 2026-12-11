@@ -1,5 +1,7 @@
 // sample-data.js
-// Made-up expenses for testing the site. None of this is real financial data.
+// Placeholder data, generated with Claude Code: the sample expenses and budgets below
+// are made up for testing the site. None of this is real financial data.
+// Anthropic. (2026). Claude (Fable 5.2, model ID claude-fable-5-2, used December 7, 2026) [Large language model].
 // The "Load sample data" button on the Dashboard copies this list into localStorage.
 
 const sampleBudgets = {

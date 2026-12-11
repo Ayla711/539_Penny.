@@ -1,5 +1,5 @@
 // transactions.js
-// Runs on transactions.html: the expenses table, the filters, deleting, and fixing categories.
+// transactions.html: table, filters, delete, change category
 
 const monthFilter = document.getElementById("month-filter");
 const categoryFilter = document.getElementById("category-filter");
@@ -8,7 +8,7 @@ const tableStatus = document.getElementById("table-status");
 const emptyMessage = document.getElementById("empty-message");
 const tableScroll = document.getElementById("table-scroll");
 
-/* ---------- filters ---------- */
+// filters
 
 // add one option for each category
 function fillCategoryFilter() {
@@ -20,7 +20,7 @@ function fillCategoryFilter() {
     }
 }
 
-// add one option for each month that has expenses, newest month first
+// one option per month that has expenses, newest first
 function fillMonthFilter() {
     const expenses = getExpenses();
     const months = [];
@@ -41,9 +41,9 @@ function fillMonthFilter() {
     }
 }
 
-/* ---------- table ---------- */
+// table
 
-// the store is optional, so use a placeholder name when it was left empty
+// store is optional
 function getStoreName(expense) {
     if (expense.store === "") {
         return "Not specified";
@@ -51,7 +51,7 @@ function getStoreName(expense) {
     return expense.store;
 }
 
-// used by sort() to put the newest date first
+// for sort(): newest first
 function compareDates(a, b) {
     if (a.date < b.date) {
         return 1;
@@ -78,7 +78,7 @@ function showTable() {
         }
     }
 
-    // when nothing is saved, show the help message instead of an empty table
+    // no data at all: show the help message
     if (all.length === 0) {
         emptyMessage.hidden = false;
         tableScroll.hidden = true;
@@ -99,7 +99,7 @@ function showTable() {
     }
 }
 
-// build one table row for one expense
+// one table row
 function makeRow(expense) {
     const row = document.createElement("tr");
 
@@ -114,7 +114,7 @@ function makeRow(expense) {
     storeCell.textContent = storeName;
     row.appendChild(storeCell);
 
-    // category drop-down, so a wrong category can be fixed
+    // category drop-down
     const categoryCell = document.createElement("td");
     const select = document.createElement("select");
     select.setAttribute("aria-label", "Category for " + storeName + " on " + expense.date);
@@ -145,7 +145,7 @@ function makeRow(expense) {
     button.type = "button";
     button.className = "danger";
     button.textContent = "Delete";
-    // every button says "Delete", so the label tells screen reader users which expense it is
+    // label says which expense to delete
     button.setAttribute("aria-label", "Delete " + storeName + ", " +
         formatMoney(expense.amount) + ", " + expense.date);
     button.addEventListener("click", function () {
@@ -157,7 +157,7 @@ function makeRow(expense) {
     return row;
 }
 
-/* ---------- changing the data ---------- */
+// changing the data
 
 function changeCategory(id, newCategory) {
     const expenses = getExpenses();
@@ -190,11 +190,11 @@ function deleteExpense(id) {
     saveExpenses(kept);
     showTable();
     tableStatus.textContent = "Deleted " + deletedName + ". " + tableStatus.textContent;
-    // the button that was clicked is gone, so move keyboard focus to the status text
+    // the row is gone, so move focus to the status text
     tableStatus.focus();
 }
 
-/* ---------- start ---------- */
+// start
 
 fillCategoryFilter();
 fillMonthFilter();

@@ -1,5 +1,5 @@
 // dashboard.js
-// Runs on index.html: time period, currency switch, charts, summaries, budgets, sample data.
+// index.html: period, currency, charts, budgets, sample data
 
 const periodSelect = document.getElementById("period");
 const usdRadio = document.getElementById("currency-usd");
@@ -8,17 +8,16 @@ const rateText = document.getElementById("rate-text");
 const budgetList = document.getElementById("budget-list");
 const dataMessage = document.getElementById("data-message");
 
-// one color for each category, in the same order as the categories list
+// same order as categories
 const chartColors = ["#50382F", "#5F7735", "#AD4836", "#F0C9A8", "#7E9A4A", "#7A5A4C", "#C9B8A8"];
 
-// the two Chart.js charts are kept here so they can be replaced when the data changes
+// kept so the old chart can be destroyed before redrawing
 let categoryChart = null;
 let monthChart = null;
 
-/* ---------- time period ---------- */
+// time period
 
-// make a list of month keys for the chosen period, oldest first.
-// "Last 3 months" in December 2026 gives ["2026-10", "2026-11", "2026-12"]
+// last 3 months in Dec 2026 -> ["2026-10", "2026-11", "2026-12"]
 function getPeriodMonths() {
     const howMany = Number(periodSelect.value);
     const today = new Date();
@@ -43,14 +42,14 @@ function getPeriodExpenses(months) {
     return result;
 }
 
-/* ---------- drawing the page ---------- */
+// drawing the page
 
 function updateDashboard() {
     const months = getPeriodMonths();
     const expenses = getPeriodExpenses(months);
     const periodName = periodSelect.options[periodSelect.selectedIndex].text.toLowerCase();
 
-    // add up the total and the total for each category
+    // totals by category
     let total = 0;
     const categoryTotals = [];
     for (let i = 0; i < categories.length; i++) {
@@ -96,7 +95,7 @@ function updateCategorySection(categoryTotals, total, topIndex, periodName) {
             formatMoney(categoryTotals[topIndex]) + ", which is " + topPercent + "% of your spending.";
     }
 
-    // table with the same numbers as the chart
+    // table version of the chart
     const tableBody = document.getElementById("category-table");
     tableBody.innerHTML = "";
     for (let i = 0; i < categories.length; i++) {
@@ -131,7 +130,7 @@ function updateCategorySection(categoryTotals, total, topIndex, periodName) {
         chartAmounts.push(Number(convert(categoryTotals[i]).toFixed(2)));
     }
 
-    // remove the old chart before drawing a new one
+    // remove the old chart first
     if (categoryChart !== null) {
         categoryChart.destroy();
     }
@@ -220,9 +219,8 @@ function updateMonthSection(months, expenses) {
     });
 }
 
-/* ---------- budgets ---------- */
-// build one row for each category. This runs only once when the page loads,
-// so the inputs are not replaced while someone is typing in them.
+// budgets
+// runs once, so inputs aren't rebuilt while typing
 function buildBudgetRows() {
     const budgets = getBudgets();
 
@@ -276,7 +274,7 @@ function saveBudgetInput(category, value) {
     updateBudgets();
 }
 
-// budgets always compare against the current month
+// current month only
 function updateBudgets() {
     const budgets = getBudgets();
     const all = getExpenses();
@@ -301,7 +299,7 @@ function updateBudgets() {
             status.className = "";
             status.textContent = formatMoney(spent) + " spent this month. No budget set.";
         } else if (spent > budget) {
-            // the text says "Over budget", so the warning does not depend on color alone
+            // text says it too, not just the color
             bar.value = 100;
             status.className = "over";
             status.textContent = "Over budget by " + formatMoney(spent - budget) + ". " +
@@ -316,13 +314,13 @@ function updateBudgets() {
     }
 }
 
-/* ---------- currency switch ---------- */
+// currency switch
 
 function showRateText(extra) {
     rateText.textContent = "1 US dollar = " + getRate().toFixed(2) + " Chinese yuan. " + extra;
 }
 
-// get today's rate from a free online source
+// today's rate from open.er-api.com
 function loadRate() {
     fetch("https://open.er-api.com/v6/latest/USD")
         .then(function (response) {
@@ -334,7 +332,7 @@ function loadRate() {
             updateDashboard();
         })
         .catch(function () {
-            // the source did not load, so keep using the saved or backup rate
+            // failed: keep the saved or backup rate
             showRateText("Could not load today's rate, so this is a backup rate.");
         });
 }
@@ -348,7 +346,7 @@ function changeCurrency() {
     updateDashboard();
 }
 
-/* ---------- sample data ---------- */
+// sample data
 function loadSampleData() {
     if (getExpenses().length > 0) {
         const ok = confirm("This will replace the expenses you have now with the sample data. Continue?");
@@ -357,7 +355,7 @@ function loadSampleData() {
         }
     }
 
-    // give every sample expense an id number
+    // add ids
     const expenses = [];
     for (let i = 0; i < sampleExpenses.length; i++) {
         const expense = sampleExpenses[i];
@@ -373,7 +371,7 @@ function loadSampleData() {
     saveExpenses(expenses);
     saveBudgets(sampleBudgets);
 
-    // show the sample budgets in the inputs
+    // fill the budget inputs
     for (let i = 0; i < categories.length; i++) {
         document.getElementById("budget-" + categories[i]).value = sampleBudgets[categories[i]];
     }
@@ -396,7 +394,7 @@ function clearAllData() {
     dataMessage.textContent = "All expenses and budgets were deleted.";
 }
 
-/* ---------- start ---------- */
+// start
 
 if (getCurrency() === "CNY") {
     cnyRadio.checked = true;

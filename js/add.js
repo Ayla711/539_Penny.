@@ -1,5 +1,5 @@
 // add.js
-// Runs on add.html: the Add Expense form, the category suggestion, and the form checks.
+// add.html: form, category suggestion, form checks
 
 const form = document.getElementById("expense-form");
 const amountInput = document.getElementById("amount");
@@ -10,11 +10,10 @@ const noteInput = document.getElementById("note");
 const categoryHint = document.getElementById("category-hint");
 const formMessage = document.getElementById("form-message");
 
-// becomes true when the user picks a category by hand,
-// so the suggestion does not overwrite their choice
+// true after the user picks a category themselves
 let pickedByHand = false;
 
-/* ---------- category suggestion ---------- */
+// category suggestion
 
 function fillCategories() {
     for (let i = 0; i < categories.length; i++) {
@@ -40,10 +39,9 @@ function suggestFromStore() {
     }
 }
 
-/* ---------- form checks ---------- */
+// form checks
 
-// show or clear the error message for one field.
-// returns true when there is an error.
+// show or clear one field's error, return true if there is one
 function checkField(input, errorId, hasError, message) {
     const errorText = document.getElementById(errorId);
     if (hasError) {
@@ -57,7 +55,7 @@ function checkField(input, errorId, hasError, message) {
 }
 
 function saveForm(event) {
-    // stop the page from reloading when the form is sent
+    // don't reload the page
     event.preventDefault();
     formMessage.textContent = "";
 
@@ -74,7 +72,7 @@ function saveForm(event) {
         categorySelect.value === "",
         "Choose a category.");
 
-    // move to the first field that has an error
+    // focus the first field with an error
     if (amountBad) {
         amountInput.focus();
         return;
@@ -89,7 +87,7 @@ function saveForm(event) {
         return;
     }
 
-    // everything is fine, so save the new expense
+    // save the new expense
     const expenses = getExpenses();
     expenses.push({
         id: Date.now(),
@@ -101,8 +99,7 @@ function saveForm(event) {
     });
     saveExpenses(expenses);
 
-    // build the message piece by piece. The store is optional,
-    // " at Kroger" is only added when a store was typed in.
+    // store is optional
     let message = "Saved: $" + amount.toFixed(2);
     if (store !== "") {
         message = message + " at " + store;
@@ -110,7 +107,7 @@ function saveForm(event) {
     message = message + " (" + categorySelect.value + ").";
     formMessage.textContent = message;
 
-    // get the form ready for the next expense
+    // reset for the next expense
     form.reset();
     dateInput.value = todayString();
     categoryHint.textContent = "";
@@ -118,7 +115,7 @@ function saveForm(event) {
     amountInput.focus();
 }
 
-/* ---------- start ---------- */
+// start
 fillCategories();
 dateInput.value = todayString();
 
