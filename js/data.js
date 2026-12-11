@@ -54,8 +54,7 @@ const backupRate = 7.1;
 
 /* ---------- saving and loading with localStorage ---------- */
 
-// localStorage can only save text, so the list is turned into
-// a JSON string when saving and back into an array when loading
+// localStorage can only save text, so the list is turned into a JSON string when saving and back into an array when loading
 function getExpenses() {
     const saved = localStorage.getItem("expenses");
     if (saved === null) {
@@ -99,7 +98,7 @@ function getRate() {
 }
 
 // all amounts are saved in US dollars.
-// convert() changes a dollar amount into the currency the user picked.
+// convert() changes a dollar amount into CNY.
 function convert(amount) {
     if (getCurrency() === "CNY") {
         return amount * getRate();

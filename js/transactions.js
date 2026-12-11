@@ -43,6 +43,14 @@ function fillMonthFilter() {
 
 /* ---------- table ---------- */
 
+// the store is optional, so use a placeholder name when it was left empty
+function getStoreName(expense) {
+    if (expense.store === "") {
+        return "Not specified";
+    }
+    return expense.store;
+}
+
 // used by sort() to put the newest date first
 function compareDates(a, b) {
     if (a.date < b.date) {
@@ -95,11 +103,7 @@ function showTable() {
 function makeRow(expense) {
     const row = document.createElement("tr");
 
-    // the store is optional, so show a placeholder name when it was left empty
-    let storeName = expense.store;
-    if (storeName === "") {
-        storeName = "Not specified";
-    }
+    const storeName = getStoreName(expense);
 
     const dateCell = document.createElement("td");
     dateCell.textContent = expense.date;
@@ -160,7 +164,7 @@ function changeCategory(id, newCategory) {
     for (let i = 0; i < expenses.length; i++) {
         if (expenses[i].id === id) {
             expenses[i].category = newCategory;
-            tableStatus.textContent = "Changed " + expenses[i].store + " to " + newCategory + ".";
+            tableStatus.textContent = "Changed " + getStoreName(expenses[i]) + " to " + newCategory + ".";
         }
     }
     saveExpenses(expenses);
@@ -172,13 +176,13 @@ function deleteExpense(id) {
     let deletedName = "";
     for (let i = 0; i < expenses.length; i++) {
         if (expenses[i].id === id) {
-            deletedName = expenses[i].store;
+            deletedName = getStoreName(expenses[i]);
         } else {
             kept.push(expenses[i]);
         }
     }
 
-    const ok = confirm("Delete the expense at " + deletedName + "?");
+    const ok = confirm("Delete this expense (" + deletedName + ")?");
     if (!ok) {
         return;
     }

@@ -102,7 +102,7 @@ function saveForm(event) {
     saveExpenses(expenses);
 
     // build the message piece by piece. The store is optional,
-    // so " at Kroger" is only added when a store was typed in.
+    // " at Kroger" is only added when a store was typed in.
     let message = "Saved: $" + amount.toFixed(2);
     if (store !== "") {
         message = message + " at " + store;
@@ -119,7 +119,6 @@ function saveForm(event) {
 }
 
 /* ---------- start ---------- */
-
 fillCategories();
 dateInput.value = todayString();
 

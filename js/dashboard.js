@@ -221,7 +221,6 @@ function updateMonthSection(months, expenses) {
 }
 
 /* ---------- budgets ---------- */
-
 // build one row for each category. This runs only once when the page loads,
 // so the inputs are not replaced while someone is typing in them.
 function buildBudgetRows() {
@@ -350,7 +349,6 @@ function changeCurrency() {
 }
 
 /* ---------- sample data ---------- */
-
 function loadSampleData() {
     if (getExpenses().length > 0) {
         const ok = confirm("This will replace the expenses you have now with the sample data. Continue?");
